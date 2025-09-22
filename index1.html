@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix Clone</title>
+<link rel="icon" href="netflix.png" type="image/png">
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        font-family:'Times New Roman', Times, serif;
+        box-sizing: border-box;
+    }
+    body{
+        background:#000;
+        color: #fff;
+    }
+
+   
+    nav{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 8%;
+        position: fixed;
+        width: 100%;
+        top:0;
+        z-index: 100;
+       
+    }
+    .logo{
+        width: 180px;
+    }
+    nav button{
+        border:0;
+        outline:0;
+        background:#db0001;
+        color: #fff;
+        padding: 7px 20px;
+        font-size: 12px;
+        border-radius: 4px;
+        margin-left: 10px;
+        cursor: pointer;
+    }
+    .language-btn{
+        display: inline-flex;
+        align-items: center;
+        background: transparent;
+        border: 1px solid #fff;
+        padding: 7px 10px;
+        color: #fff;
+        cursor: pointer;
+    }
+    .language-btn img{
+          width: 20px; 
+          margin-left: 10px;
+    }
+
+    
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: #000;
+        min-width: 120px;
+        border: 1px solid #fff;
+        border-radius: 4px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        z-index: 1;
+    }
+    .dropdown-content a {
+        color: #fff;
+        padding: 10px;
+        text-decoration: none;
+        display: block;
+    }
+    .dropdown-content a:hover {
+        background: #222;
+    }
+    .dropdown:hover .dropdown-content {
+        display: block;
+    }
+
+   
+    .header{
+        width: 100%;
+        height: 120vh;
+        background-image: linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),url('Netflix-Background.jpg');
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 8%;
+    }
+    .header h1{
+        font-size: 60px;
+        max-width: 700px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+    .header p{
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+    .email-signup{
+        display: flex;
+        width: 100%;
+        max-width: 600px;
+    }
+    .email-signup input{
+        flex: 1;
+        padding: 15px;
+        font-size: 16px;
+        border: none;
+    }
+    .email-signup button{
+        background: #db0001;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    
+    .features, .movie-rows{
+        padding: 80px 8%;
+    }
+    .row{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 50px;
+    }
+    .row .text-col{
+        flex: 1;
+        padding: 20px;
+    }
+    .row .img-col{
+        flex: 1;
+        padding: 20px;
+    }
+    .row img{
+        width: 100%;
+        border-radius: 10px;
+        transition: transform 0.5s, box-shadow 0.5s;
+        cursor: pointer;
+    }
+    .row img:hover{
+        transform: scale(1.05);
+        box-shadow: 0 10px 20px rgba(255,255,255,0.5);
+    }
+    .kids-img{
+        width: 70%;
+        margin: 0 auto;
+        display: block;
+    }
+
+    
+    .movie-row{
+        margin-bottom: 50px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+    .movie-row h3{
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+    .movie-row .movies{
+        display: flex;
+        overflow-x: auto;
+        gap: 15px;
+        padding-bottom: 10px;
+        scroll-behavior: smooth;
+    }
+    .movie-row .movies img{
+        width: 200px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
+        cursor: pointer;
+        filter: brightness(0.95);
+    }
+    .movie-row .movies img:hover{
+        transform: scale(1.15) rotate(-2deg);
+        box-shadow: 0 20px 30px rgba(0,0,0,0.7), 0 0 15px rgba(255,255,255,0.2);
+        filter: brightness(1);
+    }
+    .movie-row .movies::-webkit-scrollbar{
+        display: none;
+    }
+
+   
+    .trending {
+        background: linear-gradient(90deg, rgba(255,0,0,0.15), rgba(255,0,0,0.05));
+    }
+    .top-picks {
+        background: linear-gradient(90deg, rgba(0,0,255,0.15), rgba(0,0,255,0.05));
+    }
+    .action-adventure {
+        background: linear-gradient(90deg, rgba(0,255,0,0.15), rgba(0,255,0,0.05));
+    }
+
+    
+    .signup-section {
+        text-align: center;
+        padding: 50px 20px;
+        background: #000;
+        color: #fff;
+        border-top: 4px solid #222;
+    }
+    .signup-section h3 {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    .signup-section .email-signup {
+        display: flex;
+        justify-content: center;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    .signup-section .email-signup input {
+        flex: 1;
+        padding: 15px;
+        font-size: 16px;
+        border: none;
+    }
+    .signup-section .email-signup button {
+        background: #db0001;
+        border: none;
+        padding: 15px 30px;
+        font-size: 16px;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    /* Footer */
+    footer{
+        background: #141414;
+        color: #888;
+        padding: 50px 8%;
+        font-size: 14px;
+    }
+    footer a{
+        color: #888;
+        text-decoration: none;
+        margin-right: 20px;
+    }
+    footer a:hover{
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px){
+        .header h1{
+            font-size: 36px;
+        }
+        .header p{
+            font-size: 16px;
+        }
+        .row{
+            flex-direction: column;
+        }
+        .movie-row .movies img{
+            width: 140px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <img src="Logo1.png" class="logo" alt="Netflix Logo">
+    <div>
+        
+        <div class="dropdown">
+            <button class="language-btn">English <img src="icon.png" alt="icon"></button>
+            <div class="dropdown-content">
+                <a href="#">English</a>
+                <a href="#">हिन्दी</a>
+                <a href="#">తెలుగు</a>
+                
+            </div>
+        </div>
+       
+    </div>
+</nav>
+
+<div class="header">
+    <h1>Unlimited movies, TV shows and more.</h1>
+    <h2><p>Watch anywhere. Cancel anytime.</p></h2>
+    <br>
+    <h3><p>Ready to watch? Enter your email to create or restart your membership.</p></h3>
+    <form class="email-signup">
+        <input type="email" placeholder="Email address" required>
+        <button type="submit">Get Started</button>
+    </form>
+</div>
+
+<div class="features">
+    <div class="row">
+        <div class="text-col">
+            <h2>Enjoy on your TV.</h2>
+            <p>Watch on smart TVs, Playstation, Xbox, Chromecast, Apple TV, Blu-ray players and more.</p>
+        </div>
+        <div class="img-col">
+            <img src="gif.gif" alt="TV Shows GIF">
+        </div>
+    </div>
+    <div class="row">
+        <div class="text-col">
+            <h2>Download your shows to watch offline.</h2>
+            <p>Save your favourites easily and always have something to watch.</p>
+        </div>
+        <div class="img-col">
+            <img src="gif2.gif" alt="Download GIF">
+        </div>
+    </div>
+    <div class="row">
+        <div class="text-col">
+            <h2>Watch everywhere</h2>
+            <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+        </div>
+        <div class="img-col">
+            <img src="Pic 3.jpg" alt="Watch Everywhere">
+        </div>
+    </div>
+    <div class="row">
+        <div class="text-col">
+            <h2>Create profiles for children.</h2>
+            <p>Send Children on adventures with their favourite characters in a space made just for them—free with your membership.</p>
+        </div>
+        <div class="img-col">
+            <img src="kids.png" alt="Kids" class="kids-img">
+        </div>
+    </div>
+</div>
+
+
+<div class="movie-rows">
+    <div class="movie-row trending">
+        <h3>Trending Now</h3>
+        <div class="movies">
+            <img src="top1.webp" alt="Saiyaara">
+            <img src="top2.jpeg" alt="Kpop demon hunters">
+            <img src="top3.jpeg" alt="The Diplomat Season 3">
+            <img src="top4.jpeg" alt="Back in action">
+            <img src="top5.jpeg" alt="The electric Started">
+        </div>
+    </div>
+    <div class="movie-row top-picks">
+        <h3>Top Picks for You</h3>
+        <div class="movies">
+            <img src="mvi1.jpeg" alt="Movie 6">
+            <img src="mvi2.jpeg" alt="Movie 7">
+            <img src="mvi3.jpeg" alt="Movie 8">
+            <img src="mvi4.jpeg" alt="Movie 9">
+            <img src="mvi5.jpeg" alt="Movie 10">
+        </div>
+    </div>
+    <div class="movie-row action-adventure">
+        <h3>Action & Adventure</h3>
+        <div class="movies">
+            <img src="mvi6.jpeg" alt="Movie 11">
+            <img src="mvi7.jpeg" alt="Movie 12">
+            <img src="mvi8.jpeg" alt="Movie 13">
+            <img src="mvi9.jpeg" alt="Movie 14">
+        </div>
+    </div>
+</div>
+
+
+<div class="signup-section">
+    <h3>Ready to watch? Enter your email to create or restart your membership.</h3>
+    <form class="email-signup">
+        <input type="email" placeholder="Email address" required>
+        <button type="submit">Get Started</button>
+    </form>
+</div>
+
+<footer>
+    <p>Questions? Call 000-800-040-1843</p>
+    <p>
+        <a href="#">FAQ</a>
+        <a href="#">Help Center</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookie Preferences</a>
+        <a href="#">Corporate Information</a>
+    </p>
+    
+</footer>
+
+</body>
+</html>
